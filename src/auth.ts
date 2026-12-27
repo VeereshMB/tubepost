@@ -37,6 +37,7 @@ const client = (home: string): {client_id: string; client_secret: string} => {
   if (!fs.existsSync(file)) throw new SignInError(`Google key not found. Follow docs/google-setup.md, then save it as ${file}`);
   const j = JSON.parse(fs.readFileSync(file, 'utf8')).installed;
   if (!j?.client_id) throw new SignInError(`${file} is not a "Desktop app" key. Create an OAuth client of type Desktop app.`);
+  try { fs.chmodSync(file, 0o600); } catch { /* a read-only or shared folder; the key still works */ }
   return j;
 };
 
