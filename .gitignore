@@ -1,0 +1,10 @@
+node_modules
+dist
+.DS_Store
+.env
+
+# Google keys, sign-ins and local data never belong in a repository
+client_secret*.json
+token.json
+api-key
+data/

@@ -1,0 +1,49 @@
+{
+  "name": "tubepost",
+  "version": "1.0.0",
+  "description": "Self-hosted API to upload and schedule YouTube videos with one request",
+  "keywords": [
+    "youtube",
+    "youtube-api",
+    "upload",
+    "scheduler",
+    "automation",
+    "self-hosted",
+    "rest-api"
+  ],
+  "author": "VeereshMB",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/VeereshMB/tubepost.git"
+  },
+  "type": "module",
+  "bin": {
+    "tubepost": "dist/src/cli.js"
+  },
+  "files": [
+    "dist/src",
+    "docs"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/src/cli.js serve",
+    "auth": "node dist/src/cli.js auth",
+    "key": "node dist/src/cli.js key",
+    "test": "tsc && node --test dist/test/*.test.js",
+    "prepare": "tsc"
+  },
+  "engines": {
+    "node": ">=22.13"
+  },
+  "dependencies": {
+    "@fastify/multipart": "^10.1.10",
+    "@fastify/swagger": "^9.10.0",
+    "@fastify/swagger-ui": "^6.1.5",
+    "fastify": "^5.12.10"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "typescript": "^7.1.2"
+  }
+}

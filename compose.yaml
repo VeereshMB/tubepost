@@ -1,0 +1,16 @@
+services:
+  tubepost:
+    build: .
+    init: true
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8787:8787" # only reachable from this computer
+    volumes:
+      - ./data:/data # Google key, sign-in, API key and jobs
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      TUBEPOST_HOST: 0.0.0.0
+      TUBEPOST_PORT: 8787
+      TUBEPOST_HOME: /data

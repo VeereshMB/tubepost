@@ -1,0 +1,8 @@
+node_modules
+dist
+.git
+.env
+data
+client_secret*.json
+token.json
+api-key
